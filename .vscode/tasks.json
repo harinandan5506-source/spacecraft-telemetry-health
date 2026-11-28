@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend (FastAPI :8000)",
+      "type": "shell",
+      "command": "uvicorn main:app --reload --port 8000",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "windows": { "command": ".venv\\Scripts\\uvicorn main:app --reload --port 8000" },
+      "linux": { "command": ".venv/bin/uvicorn main:app --reload --port 8000" },
+      "osx": { "command": ".venv/bin/uvicorn main:app --reload --port 8000" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend (Vite :5173)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Mission Control (both)",
+      "dependsOn": ["Backend (FastAPI :8000)", "Frontend (Vite :5173)"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Offline evaluation",
+      "type": "shell",
+      "command": "python evaluate.py",
+      "windows": { "command": ".venv\\Scripts\\python evaluate.py" },
+      "linux": { "command": ".venv/bin/python evaluate.py" },
+      "osx": { "command": ".venv/bin/python evaluate.py" },
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    }
+  ]
+}
